@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-0f501798f619cf917978da636af2d96c820fabafb89d5bc4d2590130f8460fe4-8.5.12";s:4:"data";a:3:{s:7:"classes";a:1:{s:61:"symfony\bundle\frameworkbundle\test\domcrawlerassertionstrait";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

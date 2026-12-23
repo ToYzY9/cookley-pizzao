@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-6a93b7a1b8bcff46de8240cf670528c6c93eaac2a9b4c102f815ef01d4b082d2-8.5.12";s:4:"data";a:3:{s:7:"classes";a:1:{s:57:"symfony\bundle\frameworkbundle\test\mailerassertionstrait";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

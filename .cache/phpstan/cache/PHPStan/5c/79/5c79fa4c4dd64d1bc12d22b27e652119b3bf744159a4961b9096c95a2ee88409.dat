@@ -1,0 +1,42 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:83:"v2-9166c79c2e63e39572b1d3ceab6ec4d16794f5f208fca0ec30ec3459138d7ee2-8.5.12-6.75.0.6";s:4:"data";a:22:{s:13:"locatedSource";a:2:{s:5:"class";s:60:"PHPStan\BetterReflection\SourceLocator\Located\LocatedSource";s:4:"data";a:2:{s:4:"name";s:52:"Symfony\Contracts\Service\ServiceSubscriberInterface";s:8:"filename";s:170:"C:/laragon/www/Dev/etude-sup/projets-fil-rouge/Arborescence Projet_PizzaO/Build/cookley-pizzao/vendor/composer/../symfony/service-contracts/ServiceSubscriberInterface.php";}}s:9:"namespace";s:25:"Symfony\Contracts\Service";s:4:"name";s:52:"Symfony\Contracts\Service\ServiceSubscriberInterface";s:9:"shortName";s:26:"ServiceSubscriberInterface";s:11:"isInterface";b:1;s:7:"isTrait";b:0;s:6:"isEnum";b:0;s:12:"isBackedEnum";b:0;s:9:"modifiers";i:0;s:10:"docComment";s:808:"/**
+ * Lists the services that the class needs, so that a service locator creates each service only when it is requested.
+ *
+ * The getSubscribedServices method returns an array of service types required by such instances,
+ * optionally keyed by the service names used internally. Service types that start with an interrogation
+ * mark "?" are optional, while the other ones are mandatory service dependencies.
+ *
+ * The injected service locators SHOULD NOT allow access to any other services not specified by the method.
+ *
+ * It is expected that ServiceSubscriber instances consume PSR-11-based service locators internally.
+ * This interface does not dictate any injection method for these service locators, although constructor
+ * injection is recommended.
+ *
+ * @author Nicolas Grekas <p@tchwork.com>
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:31;s:7:"endLine";i:62;s:11:"startColumn";i:1;s:9:"endColumn";i:1;s:15:"parentClassName";N;s:20:"implementsClassNames";a:0:{}s:15:"traitClassNames";a:0:{}s:18:"immediateConstants";a:0:{}s:19:"immediateProperties";a:0:{}s:16:"immediateMethods";a:1:{s:21:"getSubscribedServices";a:20:{s:4:"name";s:21:"getSubscribedServices";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"array";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:1409:"/**
+ * Returns an array of service types (or {@see SubscribedService} objects) required
+ * by such instances, optionally keyed by the service names used internally.
+ *
+ * For mandatory dependencies:
+ *
+ *  * ['logger' => 'Psr\Log\LoggerInterface'] means the objects use the "logger" name
+ *    internally to fetch a service which must implement Psr\Log\LoggerInterface.
+ *  * ['loggers' => 'Psr\Log\LoggerInterface[]'] means the objects use the "loggers" name
+ *    internally to fetch an iterable of Psr\Log\LoggerInterface instances.
+ *  * ['Psr\Log\LoggerInterface'] is a shortcut for
+ *  * ['Psr\Log\LoggerInterface' => 'Psr\Log\LoggerInterface']
+ *
+ * otherwise:
+ *
+ *  * ['logger' => '?Psr\Log\LoggerInterface'] denotes an optional dependency
+ *  * ['loggers' => '?Psr\Log\LoggerInterface[]'] denotes an optional iterable dependency
+ *  * ['?Psr\Log\LoggerInterface'] is a shortcut for
+ *  * ['Psr\Log\LoggerInterface' => '?Psr\Log\LoggerInterface']
+ *
+ * additionally, an array of {@see SubscribedService}'s can be returned:
+ *
+ *  * [new SubscribedService('logger', Psr\Log\LoggerInterface::class)]
+ *  * [new SubscribedService(type: Psr\Log\LoggerInterface::class, nullable: true)]
+ *  * [new SubscribedService('http_client', HttpClientInterface::class, attributes: new Target('githubApi'))]
+ *
+ * @return string[]|SubscribedService[] The required service types, optionally keyed by service names
+ */";s:9:"startLine";i:61;s:7:"endLine";i:61;s:11:"startColumn";i:5;s:9:"endColumn";i:58;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:17;s:9:"namespace";s:25:"Symfony\Contracts\Service";s:18:"declaringClassName";s:52:"Symfony\Contracts\Service\ServiceSubscriberInterface";s:21:"implementingClassName";s:52:"Symfony\Contracts\Service\ServiceSubscriberInterface";s:16:"currentClassName";s:52:"Symfony\Contracts\Service\ServiceSubscriberInterface";s:9:"aliasName";N;}}s:10:"traitsData";a:4:{s:7:"aliases";a:0:{}s:9:"modifiers";a:0:{}s:11:"precedences";a:0:{}s:6:"hashes";a:0:{}}}}
