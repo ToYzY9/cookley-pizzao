@@ -1,1 +1,0 @@
-O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-2663f2ee68925ab693d37a4f34b3bec735156a2dc79b4dc05eec8fbbcc779ff0-8.5.12";s:4:"data";a:3:{s:7:"classes";a:1:{s:35:"doctrine\orm\id\abstractidgenerator";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}
