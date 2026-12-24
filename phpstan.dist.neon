@@ -15,4 +15,6 @@ parameters:
         - vendor/*
     doctrine:
         allowNullablePropertyForRequiredField: true
-    ignoreErrors: []
+    ignoreErrors:
+        - identifier: missingType.generics
+

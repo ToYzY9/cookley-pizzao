@@ -42,6 +42,7 @@
         "symfony/validator": "8.2.*",
         "symfony/web-link": "8.2.*",
         "symfony/yaml": "8.2.*",
+        "symfonycasts/verify-email-bundle": "^1.19",
         "twig/extra-bundle": "^2.12|^3.0",
         "twig/twig": "^2.12|^3.0"
     },
@@ -55,6 +56,7 @@
         "symfony/css-selector": "8.2.*",
         "symfony/debug-bundle": "8.2.*",
         "symfony/maker-bundle": "^1.0",
+        "symfony/phpunit-bridge": "^8.2",
         "symfony/stopwatch": "8.2.*",
         "symfony/web-profiler-bundle": "8.2.*",
         "symplify/easy-coding-standard": "*"
@@ -91,14 +93,14 @@
         "symfony/polyfill-php84": "*"
     },
     "scripts": {
-        "ecs":        "ecs check --fix",
-        "ecs:check":  "ecs check",
-        "phpstan":    "phpstan analyse --memory-limit=1G",
-        "rector":     "rector process",
+        "ecs": "ecs check --fix",
+        "ecs:check": "ecs check",
+        "phpstan": "phpstan analyse --memory-limit=1G",
+        "rector": "rector process",
         "rector:dry": "rector process --dry-run",
         "lint:yaml": "php bin/console lint:yaml config --parse-tags",
         "lint:twig": "php bin/console lint:twig templates",
-        "lint:container":"php bin/console lint:container",
+        "lint:container": "php bin/console lint:container",
         "app:code-quality": [
             "@ecs:check",
             "@lint:yaml",
@@ -106,6 +108,13 @@
             "@lint:container",
             "@phpstan",
             "@rector:dry"
+        ],
+        "app:tests": [
+            "php bin/console doctrine:database:drop --force --if-exists --env=test",
+            "php bin/console doctrine:database:create --env=test",
+            "php bin/console doctrine:migration:migrate --no-interaction --allow-no-migration --env=test",
+            "php bin/console cache:clear --env=test",
+            "php bin/phpunit"
         ],
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
