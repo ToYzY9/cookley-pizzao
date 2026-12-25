@@ -1,1 +1,0 @@
-O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-0177b52c52d1fc88fbe4ad6a9e9be5bd161118243aeb9bee70eb7759b589e14d-8.5.12";s:4:"data";a:3:{s:7:"classes";a:1:{s:51:"symfony\component\routing\attribute\deprecatedalias";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

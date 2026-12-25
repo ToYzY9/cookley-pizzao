@@ -23,4 +23,5 @@
 
 ###> phpstan/phpstan ###
 phpstan.neon
+/.cache/
 ###< phpstan/phpstan ###

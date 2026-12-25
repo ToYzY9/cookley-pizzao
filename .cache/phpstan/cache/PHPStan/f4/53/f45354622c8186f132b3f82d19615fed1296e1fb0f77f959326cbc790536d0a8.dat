@@ -1,1 +1,0 @@
-O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-99769a1ecf7b98054a7909b4dcc0caf0d80fbbb80c99c704d7d03fc2c1b00192-8.5.12";s:4:"data";a:3:{s:7:"classes";a:1:{s:53:"doctrine\orm\mapping\getreflectionclassimplementation";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

@@ -1,1 +1,0 @@
-O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-c676cde7be5392d6085022c6f6b1ec863687956655b7ce26883325b7e022678b-8.5.12";s:4:"data";a:3:{s:7:"classes";a:1:{s:38:"symfony\bridge\doctrine\types\uuidtype";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}
