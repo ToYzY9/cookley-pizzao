@@ -9,10 +9,14 @@ jobs:
                 image: mysql:8.0
                 env:
                     MYSQL_ROOT_PASSWORD: root
-                    MYSQL_DATABASE: cookley-pizzao_db_test
-                    MYSQL_USER: root
+                    MYSQL_DATABASE: cookley_pizzao_db_test
                 ports:
                     - "3306:3306"
+                options: >-
+                    --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+                    --health-interval=10s
+                    --health-timeout=5s
+                    --health-retries=10
         steps:
             - name: Checkout
               uses: actions/checkout@v6
@@ -40,11 +44,8 @@ jobs:
             - name: Install deps
               run: composer install --prefer-dist --no-interaction --no-progress --optimize-autoloader --ansi
 
-            - name: Prepare the DB
-              run: sudo systemctl start mysql
-
             - name: Functional Tests
               run: composer app:tests
               env:
                   APP_ENV: test
-                  DATABASE_URL: mysql://root:root@127.0.0.1:${{ job.services.db.ports['3306'] }}/cookley-pizzao_db
+                  DATABASE_URL: mysql://root:root@127.0.0.1:${{ job.services.db.ports['3306'] }}/cookley_pizzao_db?serverVersion=8.0&charset=utf8mb4
