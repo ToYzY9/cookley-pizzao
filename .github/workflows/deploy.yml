@@ -1,0 +1,44 @@
+name: deploy
+
+on:
+    push:
+        branches: [develop]
+    workflow_dispatch:
+
+concurrency:
+    group: deploy-development
+    cancel-in-progress: false
+
+permissions:
+    contents: read
+
+jobs:
+    audit:
+        uses: ./.github/workflows/audit.yml
+
+    quality:
+        uses: ./.github/workflows/quality.yml
+
+    functional:
+        needs: [audit, quality]
+        uses: ./.github/workflows/test.yml
+
+    deploy-development:
+        name: Deploy development
+        needs: [functional]
+        runs-on: ubuntu-latest
+        environment: development
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Install Heroku CLI
+              run: curl -fsSL https://cli-assets.heroku.com/install.sh | sh
+
+            - name: Deploy to Heroku
+              env:
+                  HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+                  HEROKU_APP_NAME: ${{ secrets.HEROKU_APP_NAME }}
+              run: |
+                  git remote add heroku "https://git.heroku.com/${HEROKU_APP_NAME}.git"
+                  git push "https://heroku:${HEROKU_API_KEY}@git.heroku.com/${HEROKU_APP_NAME}.git" HEAD:refs/heads/main --force

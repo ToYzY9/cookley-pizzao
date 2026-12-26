@@ -1,5 +1,12 @@
 name: Functional Tests
-on: [push, pull_request]
+on:
+    workflow_call:
+    pull_request:
+    push:
+        branches-ignore:
+            - develop
+            - staging
+            - main
 jobs:
     functional:
         name: Functional Tests
