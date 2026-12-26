@@ -3412,7 +3412,7 @@
                         "$ref": "#/$defs/types/variable"
                     },
                     "uid": {
-                        "$ref": "#/$defs/types/variable"
+                        "$ref": "#/$defs/nodes/uid"
                     },
                     "html_sanitizer": {
                         "$ref": "#/$defs/types/variable"
@@ -11263,6 +11263,22 @@
                 },
                 "additionalProperties": false
             },
+            "symfonycasts_verify_email": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "lifetime": {
+                        "$ref": "#/$defs/types/integer",
+                        "default": 3600,
+                        "description": "The length of time in seconds that a signed URI is valid for after it is created."
+                    },
+                    "sign_without_host": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false,
+                        "description": "Sign the path only, so that the signature does not cover the scheme and host."
+                    }
+                },
+                "additionalProperties": false
+            },
             "translation": {
                 "anyOf": [
                     {
@@ -12178,6 +12194,88 @@
                     "aliases": []
                 }
             },
+            "uid": {
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "enabled": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "default_uuid_version": {
+                                "anyOf": [
+                                    {
+                                        "enum": [
+                                            7,
+                                            6,
+                                            4,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/param"
+                                    }
+                                ],
+                                "default": 7
+                            },
+                            "name_based_uuid_version": {
+                                "anyOf": [
+                                    {
+                                        "enum": [
+                                            5,
+                                            3
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/param"
+                                    }
+                                ],
+                                "default": 5
+                            },
+                            "name_based_uuid_namespace": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "time_based_uuid_version": {
+                                "anyOf": [
+                                    {
+                                        "enum": [
+                                            7,
+                                            6,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/param"
+                                    }
+                                ],
+                                "default": 7
+                            },
+                            "time_based_uuid_node": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "uuid47_secret": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": null,
+                                "description": "A high-entropy secret used by the \"uuid47_transformer\" service. Defaults to the \"kernel.secret\" parameter; the service is not registered when neither is defined."
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": [
+                            "boolean"
+                        ]
+                    }
+                ],
+                "default": {
+                    "enabled": true,
+                    "default_uuid_version": 7,
+                    "name_based_uuid_version": 5,
+                    "time_based_uuid_version": 7,
+                    "uuid47_secret": null
+                }
+            },
             "validation": {
                 "anyOf": [
                     {
@@ -12535,6 +12633,9 @@
         "stimulus": {
             "$ref": "#/$defs/nodes/stimulus"
         },
+        "symfonycasts_verify_email": {
+            "$ref": "#/$defs/nodes/symfonycasts_verify_email"
+        },
         "translation": {
             "$ref": "#/$defs/nodes/translation"
         },
@@ -12549,6 +12650,9 @@
         },
         "type_info": {
             "$ref": "#/$defs/nodes/type_info"
+        },
+        "uid": {
+            "$ref": "#/$defs/nodes/uid"
         },
         "validation": {
             "$ref": "#/$defs/nodes/validation"
@@ -12619,6 +12723,9 @@
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
                 },
+                "symfonycasts_verify_email": {
+                    "$ref": "#/$defs/nodes/symfonycasts_verify_email"
+                },
                 "translation": {
                     "$ref": "#/$defs/nodes/translation"
                 },
@@ -12633,6 +12740,9 @@
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
+                },
+                "uid": {
+                    "$ref": "#/$defs/nodes/uid"
                 },
                 "validation": {
                     "$ref": "#/$defs/nodes/validation"
@@ -12703,6 +12813,9 @@
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
                 },
+                "symfonycasts_verify_email": {
+                    "$ref": "#/$defs/nodes/symfonycasts_verify_email"
+                },
                 "translation": {
                     "$ref": "#/$defs/nodes/translation"
                 },
@@ -12717,6 +12830,9 @@
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
+                },
+                "uid": {
+                    "$ref": "#/$defs/nodes/uid"
                 },
                 "validation": {
                     "$ref": "#/$defs/nodes/validation"
@@ -12786,6 +12902,9 @@
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
                 },
+                "symfonycasts_verify_email": {
+                    "$ref": "#/$defs/nodes/symfonycasts_verify_email"
+                },
                 "translation": {
                     "$ref": "#/$defs/nodes/translation"
                 },
@@ -12800,6 +12919,9 @@
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
+                },
+                "uid": {
+                    "$ref": "#/$defs/nodes/uid"
                 },
                 "validation": {
                     "$ref": "#/$defs/nodes/validation"
