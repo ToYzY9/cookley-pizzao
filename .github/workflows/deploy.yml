@@ -2,7 +2,7 @@ name: deploy
 
 on:
     push:
-        branches: [develop, staging]
+        branches: [develop, staging, main]
     workflow_dispatch:
 
 concurrency:
@@ -24,11 +24,11 @@ jobs:
         uses: ./.github/workflows/test.yml
 
     deploy:
-        name: Deploy ${{ github.ref_name == 'staging' && 'staging' || 'development' }}
+        name: Deploy ${{ github.ref_name == 'main' && 'production' || github.ref_name == 'staging' && 'staging' || 'development' }}
         needs: [functional]
-        if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/staging'
+        if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
-        environment: ${{ github.ref_name == 'staging' && 'staging' || 'development' }}
+        environment: ${{ github.ref_name == 'main' && 'production' || github.ref_name == 'staging' && 'staging' || 'development' }}
         steps:
             - name: Checkout
               uses: actions/checkout@v4
